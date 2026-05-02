@@ -1,0 +1,13 @@
+[project]
+name = "arcus-pipeline"
+version = "0.1.0"
+description = "Composable batch data pipelines"
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6.0", "pandas>=2.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+arcus = "arcus.cli:main"
