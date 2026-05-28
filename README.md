@@ -32,7 +32,9 @@ pipeline.run()
 
 ### 📦 Release Highlights
 
-_(No releases recorded yet.)_
+- **2.6.0** (2026-05-28)
+  - **cli**: add `arcus run` command
+  - **scheduler**: handle empty DAG without raising
 
 ## Contributing
 
