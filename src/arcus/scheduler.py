@@ -31,3 +31,12 @@ class Scheduler:
             for deps in remaining.values():
                 deps.difference_update(ready)
         return waves
+
+    def retry_budget(self, task_name: str) -> int:
+        """Number of attempts allowed for a task."""
+        return self.max_retries
+
+    def record_attempt(self, task_name: str, attempt: int) -> bool:
+        if attempt >= self.retry_budget(task_name):
+            return False
+        return True
