@@ -19,7 +19,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "run":
-        pipeline = Pipeline.from_yaml(args.definition)
+        try:
+            pipeline = Pipeline.from_yaml(args.definition)
+        except (OSError, ValueError) as exc:
+            print(f"arcus: invalid configuration: {exc}", file=sys.stderr)
+            return 2
         pipeline.run()
         return 0
     return 1
