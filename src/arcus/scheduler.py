@@ -33,8 +33,16 @@ class Scheduler:
         return waves
 
     def retry_budget(self, task_name: str) -> int:
-        """Number of attempts allowed for a task."""
-        return self.max_retries
+        """Number of attempts allowed for a task.
+
+        The budget is shared by every task that belongs to the same worker
+        group, so a hot task cannot starve the rest of its group.
+        """
+        group = self.worker_group(task_name)
+        return max(1, self.max_retries // max(1, len(group)))
+
+    def worker_group(self, task_name: str) -> list[str]:
+        return sorted(task.name for task in self.tasks if task.name == task_name)
 
     def record_attempt(self, task_name: str, attempt: int) -> bool:
         if attempt >= self.retry_budget(task_name):
