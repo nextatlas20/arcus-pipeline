@@ -1,6 +1,6 @@
 [project]
 name = "arcus-pipeline"
-version = "2.6.0"
+version = "2.7.1-dev"
 description = "Composable batch data pipelines"
 requires-python = ">=3.11"
 dependencies = ["pyyaml>=6.0", "pandas>=2.3.1"]
