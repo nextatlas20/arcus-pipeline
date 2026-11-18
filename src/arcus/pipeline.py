@@ -26,4 +26,8 @@ class Pipeline:
         results: dict[str, Any] = {}
         for stage in self.stages:
             results[str(stage)] = "ok"
+        # Experimental: stage output larger than ``spill_threshold`` is written
+        # to a local scratch directory instead of being kept in memory.
+        if self.options.get("spill_to_disk"):
+            results["_spill_dir"] = self.options.get("spill_dir", ".arcus-spill")
         return results
