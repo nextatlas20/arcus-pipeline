@@ -32,9 +32,20 @@ pipeline.run()
 
 ### 📦 Release Highlights
 
-- **2.6.0** (2026-05-28)
-  - **cli**: add `arcus run` command
-  - **scheduler**: handle empty DAG without raising
+#### 🚀 Features
+- **ingest**: add incremental checkpoint resume
+- **api-client**: expose typed pagination cursors
+- **core**: add --dry-run flag to run command
+
+#### 🐛 Fixes
+- **scheduler**: prevent duplicate retries after worker restart
+- **cli**: report exit code 2 for invalid config
+- **scheduler**: cap retry budget per worker group
+
+#### ⚡ Performance
+- **io**: batch parquet reads in 64 MB chunks
+
+Total: 7 changes
 
 ## Contributing
 
